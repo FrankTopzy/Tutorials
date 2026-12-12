@@ -51,6 +51,7 @@
     <p>Message</p>
     <form action="" id="login_form" class="login-form">
       <input type="text" class="name-input" id="name_input">
+      <input type="email" class="email-input" id="email_input">
       <input type="text" class="pwd-input" id="pwd_input">
       <button class="submit-btn" id="submit_btn">Submit</button>
     </form>
@@ -65,20 +66,21 @@
     }
 
     loginForm.addEventListener('submit', async (e) => {
-      const user = document.getElementById('name_input').value;
-      const pwd = document.getElementById('pwd_input').value;
+      const name = document.getElementById('name_input').value;
+      const password = document.getElementById('pwd_input').value;
+      const email = document.getElementById('email_input').value;
 
       e.preventDefault();
 
       try {
-        const response = await fetch( 'http://localhost:3500/register', 
+        const response = await fetch( 'http://localhost:3500/users/register', 
           {
             method: "POST",
             headers: {
               "Content-Type" : "application/json"  
             },
             credentials: 'include',
-            body: JSON.stringify({ user, pwd })
+            body: JSON.stringify({ name, email, password })
           }
         );
 
